@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<style>body{margin:0}</style>
+<title>AI Recommendation Playbook</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: one tall poster. Hero with a sample answer, a four-step flow, three play lists, then the loop that sets us apart. Square corners, hard offset shadows, one lime accent. Single look by choice: it is the brand. */
+  :root {
+    --paper: #fbfaf6;
+    --white: #ffffff;
+    --ink: #14150f;
+    --graphite: #5b5d52;
+    --green: #0c5c34;
+    --lime: #d9ff45;
+    --line: rgb(20 21 15 / .14);
+    --line-light: rgb(255 255 255 / .22);
+    --soft-light: rgb(255 255 255 / .72);
+    --display: "Instrument Serif", Georgia, serif;
+    --text: Geist, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+    --dots: radial-gradient(rgb(20 21 15 / .13) 1px, transparent 1.4px);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--text); font-size: 16.5px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .band { padding-block: 56px; border-top: 1px solid var(--line); }
+  .band.dots { background-image: var(--dots); background-size: 18px 18px; }
+  .band.first { border-top: 0; padding-block: 36px 56px; }
+  h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(44px, 6.4vw, 78px); line-height: .96; }
+  h2 { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.02; }
+  h3 { font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  em { font-style: italic; }
+  mark { background: linear-gradient(transparent 14%, var(--lime) 14%, var(--lime) 94%, transparent 94%); color: var(--ink); padding: 0 .12em; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); margin-bottom: 14px; }
+  .muted { color: var(--graphite); }
+  .lede { font-size: 19px; line-height: 1.45; max-width: 30em; margin-top: 18px; }
+  .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; margin-bottom: 28px; }
+  .head p { max-width: 26em; color: var(--graphite); font-size: 15.5px; }
+
+  .logo { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; margin-bottom: 40px; }
+  .logo svg { width: 18px; height: 18px; display: block; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
+  .hero > * { min-width: 0; }
+  .demo { background: var(--white); border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 18px 20px 14px; }
+  .ask { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); margin-bottom: 8px; }
+  .query { font-family: var(--mono); font-size: 14.5px; background: var(--paper); border: 1px solid var(--line); padding: 9px 12px; margin-bottom: 14px; }
+  .pick { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .pick .n { font-family: var(--mono); font-size: 12px; color: var(--graphite); }
+  .pick .why { font-family: var(--mono); font-size: 11.5px; color: var(--graphite); text-align: right; }
+  .pick.out { background: var(--lime); margin: 0 -20px; padding: 10px 20px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; }
+  .pick.out .why, .pick.out .n { color: var(--ink); }
+  .note { font-family: var(--mono); font-size: 11px; color: var(--graphite); margin-top: 10px; }
+
+  /* flow */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .step { position: relative; background: var(--white); border: 1px solid var(--ink); padding: 16px 16px 18px; min-width: 0; }
+  .step:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-family: var(--mono); font-size: 18px; }
+  .step .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .step p { font-size: 14.5px; color: var(--graphite); margin-top: 6px; }
+  .step code { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); padding: 5px 8px; margin-top: 6px; }
+  .takeaway { margin-top: 28px; background: var(--lime); border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 18px 22px; display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-items: center; }
+  .takeaway strong { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; }
+  .takeaway p { font-size: 15.5px; }
+
+  /* play lists */
+  .plays { display: grid; gap: 34px; }
+  .group { min-width: 0; }
+  .ghead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+  .ghead h3 { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: -.01em; }
+  .ghead span { font-size: 15px; color: var(--graphite); }
+  .list { background: var(--white); border: 1px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .row { display: grid; grid-template-columns: 210px 1fr 118px 132px; gap: 6px 16px; align-items: center; padding: 13px 18px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row > * { min-width: 0; }
+  .row p { font-size: 15px; color: var(--graphite); }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .05em; text-transform: uppercase; border: 1px solid var(--ink); padding: 3px 7px; text-align: center; white-space: nowrap; justify-self: end; }
+  .tag.off { background: var(--ink); color: var(--white); }
+  .tag.s-no { background: var(--lime); color: var(--ink); border-color: var(--ink); }
+  .tag.s-flag { background: var(--white); color: var(--ink); border-style: dashed; }
+  .tag.s-basic { background: var(--white); color: var(--ink); }
+  .shop { font-family: var(--mono); font-size: 12px; color: var(--ink); margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .shop b { text-transform: uppercase; letter-spacing: .05em; font-weight: 500; }
+  .checked { font-family: var(--mono); font-size: 11.5px; color: var(--graphite); margin: -14px 0 26px; }
+  .list.test { border-style: dashed; box-shadow: none; }
+  .list.rival { background: var(--ink); color: var(--white); box-shadow: 6px 6px 0 var(--lime); }
+  .list.rival .row { border-top-color: var(--line-light); }
+  .list.rival .row p { color: var(--soft-light); }
+  .list.rival .tag { border-color: var(--white); }
+  .list.rival .tag.off { background: var(--white); color: var(--ink); border-color: var(--white); }
+  .list.rival .tag.s-no { border-color: var(--lime); }
+  .list.rival .tag.s-flag { border-color: var(--ink); outline: 1px solid var(--white); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 14.5px; color: var(--graphite); margin-bottom: 26px; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+
+  /* loop */
+  .loop { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--ink); background: var(--white); box-shadow: 6px 6px 0 var(--ink); }
+  .loop > div { padding: 18px 18px 20px; border-left: 1px solid var(--line); min-width: 0; }
+  .loop > div:first-child { border-left: 0; }
+  .loop > div.win { background: var(--lime); border-left: 1px solid var(--ink); }
+  .loop .k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--green); margin-bottom: 8px; }
+  .loop .win .k { color: var(--ink); }
+  .loop p { font-size: 14.5px; color: var(--graphite); margin-top: 6px; }
+  .loop .win p { color: var(--ink); }
+  .runs { display: grid; grid-template-columns: repeat(10, 10px); gap: 4px; margin-top: 12px; }
+  .runs i { width: 10px; height: 10px; border: 1px solid var(--ink); display: block; }
+  .runs i.on { background: var(--ink); }
+  .cap { font-family: var(--mono); font-size: 11px; color: var(--graphite); margin-top: 8px; }
+  .fine { margin-top: 30px; font-size: 15px; color: var(--graphite); max-width: 46em; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .flow { grid-template-columns: 1fr; gap: 26px; }
+    .step:not(:last-child)::after { content: "↓"; right: auto; left: 50%; top: auto; bottom: -25px; transform: translateX(-50%); }
+    .takeaway { grid-template-columns: 1fr; }
+    .row { grid-template-columns: auto auto 1fr; }
+    .row h3, .row p { grid-column: 1 / -1; }
+    .row .tag { justify-self: start; margin-top: 4px; }
+    .loop { grid-template-columns: 1fr; }
+    .loop > div, .loop > div.win { border-left: 0; border-top: 1px solid var(--line); }
+    .loop > div:first-child { border-top: 0; }
+    .band { padding-block: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="band first dots">
+  <div class="wrap">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 11 11" fill="#14150f" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h5v1H3zM2 1h1v1H2zM8 1h1v1H8zM1 2h1v1H1zM9 2h1v1H9zM0 3h1v5H0zM10 3h1v5h-1zM1 8h1v1H1zM9 8h1v1H9zM2 9h1v1H2zM8 9h1v1H8zM3 10h5v1H3zM4 3h3v1H4zM3 4h5v3H3zM4 7h3v1H4z"/></svg>WellIndexed</div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">The playbook</p>
+        <h1>How a store gets <em>named</em> by AI.</h1>
+        <p class="lede">A shopper asks ChatGPT what to buy and it names a few brands. This is how that short list gets made, and <mark>what we do to improve your odds of being on it.</mark></p>
+      </div>
+      <div class="demo" aria-label="Example AI answer">
+        <p class="ask">A shopper asks</p>
+        <p class="query">best hoodie for around the house</p>
+        <div class="pick"><span class="n">1</span><span>Big Brand A</span><span class="why">in most roundups</span></div>
+        <div class="pick"><span class="n">2</span><span>Big Brand B</span><span class="why">all over Reddit</span></div>
+        <div class="pick"><span class="n">3</span><span>Big Brand C</span><span class="why">thousands of reviews</span></div>
+        <div class="pick out"><span class="n">?</span><span>YourStore</span><span class="why">not mentioned</span></div>
+        <p class="note">Illustration. Real answers change from one run to the next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">Why the big names win</p>
+        <h2>AI doesn't pick. It <em>repeats</em>.</h2>
+      </div>
+      <p>The answer is assembled from what the AI can find and read in a few seconds.</p>
+    </div>
+    <div class="flow">
+      <div class="step">
+        <p class="k">Step 1</p>
+        <h3>A shopper asks</h3>
+        <code>best hoodie for around the house</code>
+      </div>
+      <div class="step">
+        <p class="k">Step 2</p>
+        <h3>AI rewrites the question</h3>
+        <p>It runs several searches of its own.</p>
+        <code>most comfortable lounge hoodie</code>
+        <code>best hoodies for home</code>
+      </div>
+      <div class="step">
+        <p class="k">Step 3</p>
+        <h3>AI reads what ranks</h3>
+        <p>Roundup articles, Reddit threads, reviews and product listings.</p>
+      </div>
+      <div class="step">
+        <p class="k">Step 4</p>
+        <h3>AI names who they name</h3>
+        <p>Brands that show up across those sources make the list.</p>
+      </div>
+    </div>
+    <div class="takeaway">
+      <strong>So what counts?</strong>
+      <p>Calling yourself the best on your own site counts for little. Being named by others, with product pages an AI can read easily, counts for a lot.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dots">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">The plays</p>
+        <h2>Thirteen plays that improve a store's odds.</h2>
+      </div>
+      <p>Sorted by how much evidence stands behind each one. We do the work in every row.</p>
+    </div>
+    <p class="legend"><span><b class="tag">On your store</b> changes to your own pages and data</span><span><b class="tag off">Off your store</b> getting other sites to name you</span></p>
+    <p class="legend"><span><b class="tag s-no">Shopify: no</b> outside what Shopify does</span><span><b class="tag s-flag">Shopify: flags it</b> reports or advises, you do the work</span><span><b class="tag s-basic">Shopify: basics</b> the foundations are built in</span></p>
+    <p class="checked">Shopify features as checked in December 2026. Shopify adds features often.</p>
+
+    <div class="plays">
+      <div class="group">
+        <div class="ghead"><h3>Proven</h3><span>The strongest evidence. We start here.</span></div>
+        <div class="list">
+          <div class="row"><h3>Get into the sources AI reads</h3><p>We find the articles and threads behind each answer and pitch them to include you.</p><b class="tag off">Off your store</b><b class="tag s-no">Shopify: no</b></div>
+          <div class="row"><h3>Clean product data</h3><p>Titles, descriptions and feed details that say plainly what each product is for.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+          <div class="row"><h3>Pages for real uses</h3><p>One page for each way shoppers ask: lounging, travel, gifts.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+          <div class="row"><h3>Reviews that mention the use</h3><p>Buyers saying "I live in this at home" is the wording AI quotes.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+          <div class="row"><h3>Rank in ordinary search</h3><p>AI search is built on normal search results, so classic SEO still feeds it.</p><b class="tag">On your store</b><b class="tag s-basic">Shopify: basics</b></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="ghead"><h3>Experimental</h3><span>Promising, not settled. We test each one before relying on it.</span></div>
+        <div class="list test">
+          <div class="row"><h3>Honest comparison guides</h3><p>A guide on your site that compares you fairly with rivals.</p><b class="tag">On your store</b><b class="tag s-no">Shopify: no</b></div>
+          <div class="row"><h3>Quotable facts</h3><p>Fabric weight, test results, return rate. Specific numbers get quoted.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+          <div class="row"><h3>Reddit and YouTube</h3><p>Real presence in the places AI cites often. Never faked.</p><b class="tag off">Off your store</b><b class="tag s-no">Shopify: no</b></div>
+          <div class="row"><h3>Original data for press</h3><p>A survey or study that publications want to cite.</p><b class="tag off">Off your store</b><b class="tag s-no">Shopify: no</b></div>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="ghead"><h3>Competitor plays</h3><span>Use the brands already on the list as the map.</span></div>
+        <div class="list rival">
+          <div class="row"><h3>Source gap</h3><p>Every source that names your rival and not you. That becomes the pitch list.</p><b class="tag off">Off your store</b><b class="tag s-no">Shopify: no</b></div>
+          <div class="row"><h3>Head-to-head pages</h3><p>"YourStore vs Big Brand" and "Big Brand alternatives". Shoppers ask exactly this.</p><b class="tag">On your store</b><b class="tag s-no">Shopify: no</b></div>
+          <div class="row"><h3>Match their praise</h3><p>See what AI praises them for, then show evidence of the same on your pages.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+          <div class="row"><h3>Price angle</h3><p>Go after "under $X" questions, where the biggest names fit less well.</p><b class="tag">On your store</b><b class="tag s-flag">Shopify: flags it</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="eyebrow">What makes us different</p>
+        <h2>We don't guess which plays work. We <em>measure</em>.</h2>
+      </div>
+      <p>The same four steps run for every question that matters to your store.</p>
+    </div>
+    <div class="loop">
+      <div>
+        <p class="k">Ask</p>
+        <h3>The same question, many times</h3>
+        <p>One search proves little, so we repeat it and count.</p>
+        <div class="runs" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="cap">Illustration: named in 3 of 20 runs</p>
+        <p class="shop"><b>Shopify:</b> previews results for one test search.</p>
+      </div>
+      <div>
+        <p class="k">Find</p>
+        <h3>The gap</h3>
+        <p>Which sources the answer cites, who they name, and where you are missing.</p>
+        <p class="shop"><b>Shopify:</b> shows where you are missing in its own channels.</p>
+      </div>
+      <div>
+        <p class="k">Do</p>
+        <h3>The work, for you</h3>
+        <p>We make the changes and do the outreach. You don't get a to-do list.</p>
+        <p class="shop"><b>Shopify:</b> advises. You do the work.</p>
+      </div>
+      <div class="win">
+        <p class="k">Prove</p>
+        <h3>It in orders</h3>
+        <p>We compare the pages we changed with similar pages we left alone, so a good season can't pass for a good change.</p>
+        <p class="shop"><b>Shopify:</b> reports sales per AI channel, not what caused them.</p>
+      </div>
+    </div>
+    <p class="fine">Nobody can promise a place in an AI answer. What we can show is which plays moved orders for your store, and stop spending time on the ones that didn't.</p>
+  </div>
+</section>
+</body>
+</html>
